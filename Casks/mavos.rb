@@ -2,8 +2,8 @@
 # scripts/publish-release.sh 把它提交到 tap 仓库（Config/Release.env 的 MAVOS_TAP_REPO，GitHub 上叫 homebrew-tap）的
 # Casks/ 下，用户就能 brew install --cask <组织>/tap/mavos
 cask "mavos" do
-  version "0.1.0-beta.26"
-  sha256 "1dfcd5eb9ab915e347ea7654c4a1101db1c7e9f33ab5a18f526005262ccca962"
+  version "0.1.0-beta.27"
+  sha256 "d53a723744754e87799674d17a2f971f650bdd28d96abcf8317cc9aa1a5d448e"
 
   url "https://dl.mavos.ai/v#{version}/Mavos-#{version}.dmg"
   name "Mavos"
