@@ -1,24 +1,25 @@
-# Homebrew cask（scripts/release.sh 填好版本和校验和，生成在 build/release/<版本>/mavos.rb）。
-# scripts/publish-release.sh 把它提交到 tap 仓库（Config/Release.env 的 MAVOS_TAP_REPO，GitHub 上叫 homebrew-tap）的
-# Casks/ 下，用户就能 brew install --cask <组织>/tap/mavos
+# Homebrew cask (scripts/release.sh fills in the version and checksum and writes it to
+# build/release/<version>/mavos.rb).
+# scripts/publish-release.sh commits it to Casks/ in the tap repo (MAVOS_TAP_REPO in Config/Release.env, called
+# homebrew-tap on GitHub), after which users can run brew install --cask <org>/tap/mavos
 cask "mavos" do
-  version "0.1.0-beta.30"
-  sha256 "383c263d17afcc7e3b52a34d8aeb94531e78d0e9e88ba2d4d0832e13253397b1"
+  version "0.1.0-beta.31"
+  sha256 "0a270e3dddfe26db74bb080b6547a0bc1288996ff3773564d74d3c24e25e782f"
 
   url "https://dl.mavos.ai/v#{version}/Mavos-#{version}.dmg"
   name "Mavos"
   desc "Run coding agents side by side in native terminals"
   homepage "https://mavos.ai/"
 
-  # App 自己用 Sparkle 更新，brew upgrade 不用管它
+  # The app updates itself with Sparkle, brew upgrade doesn't have to handle it
   auto_updates true
-  # 现在只有 Apple 芯片版（见 docs/release.md）
+  # Only for Apple silicon at the moment (see docs/release.md)
   depends_on arch: :arm64
   depends_on macos: :sequoia
 
   app "Mavos.app"
 
-  # 终端在后台进程 mavosd 里跑（登记成 Mavos 的后台项），卸载时停掉它
+  # Terminals run in the daemon mavosd (registered as a background item of Mavos); stop it on uninstall
   uninstall launchctl: "ai.mavos.mac.daemon",
             quit:      "ai.mavos.mac"
 
