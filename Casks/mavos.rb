@@ -3,8 +3,8 @@
 # scripts/publish-release.sh commits it to Casks/ in the tap repo (MAVOS_TAP_REPO in Config/Release.env, called
 # homebrew-tap on GitHub), after which users can run brew install --cask <org>/tap/mavos
 cask "mavos" do
-  version "0.1.0-beta.35"
-  sha256 "da154943322af8fa5032bd498f4c39220cc545866c9d42b3497bdf89ed8c4fa3"
+  version "0.1.0-beta.36"
+  sha256 "476a34e5b6d845af53ae5e03edc5ca7b620c31254659911e0f39c907e2845575"
 
   url "https://dl.mavos.ai/v#{version}/Mavos-#{version}.dmg"
   name "Mavos"
